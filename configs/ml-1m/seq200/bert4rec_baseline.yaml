@@ -8,9 +8,9 @@ seed: 42
 device: "cuda"
 
 data:
-  train_sequences_path: "data/processed/{dataset}/bert4rec/train_sequences.parquet"
-  validation_path: "data/processed/{dataset}/bert4rec/validation.parquet"
-  test_path: "data/processed/{dataset}/bert4rec/test.parquet"
+  train_sequences_path: "data/processed/{dataset}/seq{max_seq_len}/bert4rec/train_sequences.parquet"
+  validation_path: "data/processed/{dataset}/seq{max_seq_len}/bert4rec/validation.parquet"
+  test_path: "data/processed/{dataset}/seq{max_seq_len}/bert4rec/test.parquet"
 
 model:
   # vocab_size and max_seq_len come from configs/datasets/<dataset>.yaml
@@ -21,7 +21,8 @@ model:
   dropout: 0.2
   pad_token_id: 0
   mask_token_id: 1
-
+  max_seq_len: 200
+  
 training:
   batch_size: 64
   learning_rate: 0.0001
