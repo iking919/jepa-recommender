@@ -54,7 +54,6 @@ SEARCH_SPACE: dict[str, list[Any]] = {
     "num_heads": [8],
     "feed_forward_dim": [1024],
     "batch_size": [512],
-    "max_seq_len": [200],
 }
 
 CONFIG_PATHS: dict[str, tuple[str, ...] | None] = {
@@ -70,7 +69,6 @@ CONFIG_PATHS: dict[str, tuple[str, ...] | None] = {
     "num_heads": ("model", "num_heads"),
     "feed_forward_dim": ("model", "feed_forward_dim"),
     "batch_size": ("training", "batch_size"),
-    "max_seq_len": ("model", "max_seq_len"),
 }
 
 PARAM_KEYS = tuple(SEARCH_SPACE.keys())
@@ -262,7 +260,11 @@ def run(args: argparse.Namespace) -> int:
                     f"hidden_dim={hidden} must be divisible by num_heads={heads}"
                 )
 
-    output_dir = args.output_dir or search_dir(dataset, "jepa_grid_search")
+    output_dir = args.output_dir or search_dir(
+        dataset,
+        "jepa_grid_search",
+        base["model"]["max_seq_len"],
+    )
     out_dir = (
         output_dir
         if output_dir.is_absolute()

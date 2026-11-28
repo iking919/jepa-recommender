@@ -394,7 +394,9 @@ def run(args: argparse.Namespace) -> int:
     model_type = detect_model(base_config, args.model)
 
     output_dir = args.output_dir or search_dir(
-        dataset, f"{model_type}_seed_search"
+        dataset,
+        f"{model_type}_seed_search",
+        base_config["model"]["max_seq_len"],
     )
     output_dir = (
         output_dir

@@ -1,0 +1,11 @@
+{
+  "model": "BERT4Rec",
+  "dataset": "ml-1m",
+  "checkpoint": "checkpoints/ml-1m/seq400/bert4rec_baseline/bert4rec_baseline_best.pt",
+  "metrics": {
+    "HR@5": 0.15397350993377484,
+    "HR@10": 0.22913907284768212,
+    "NDCG@5": 0.09936234697849944,
+    "NDCG@10": 0.12326582461046692
+  }
+}

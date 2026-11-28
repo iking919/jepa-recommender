@@ -199,7 +199,11 @@ def run_search(
 
     base_config = load_config(config_path, dataset=dataset)
     if output_dir is None:
-        output_dir = search_dir(base_config["dataset"], "bert4rec_grid_search")
+        output_dir = search_dir(
+            base_config["dataset"],
+            "bert4rec_grid_search",
+            base_config["model"]["max_seq_len"],
+        )
     logger.info("Dataset: %s", base_config["dataset"])
     trials = build_trials()
 

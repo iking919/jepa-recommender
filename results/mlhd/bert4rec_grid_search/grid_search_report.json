@@ -1,0 +1,118 @@
+{
+  "model": "BERT4Rec",
+  "dataset": "mlhd",
+  "base_config": "configs/mlhd/bert4rec_search.yaml",
+  "search_space": {
+    "learning_rate": [
+      0.0001,
+      0.0002
+    ],
+    "weight_decay": [
+      0.01,
+      0.05
+    ],
+    "mask_probability": [
+      0.15,
+      0.3
+    ],
+    "batch_size": [
+      16,
+      32
+    ]
+  },
+  "total_possible_trials": 16,
+  "completed_trials": 2,
+  "successful_trials": 2,
+  "failed_trials": 0,
+  "ranking_metric": "validation NDCG@10",
+  "updated_at": "2026-11-28T14:52:45.824073",
+  "trials": [
+    {
+      "trial_id": "trial_001",
+      "learning_rate": 0.0001,
+      "weight_decay": 0.01,
+      "mask_probability": 0.15,
+      "batch_size": 16,
+      "best_epoch": 1,
+      "best_ndcg_10": 0.00042810359355401105,
+      "HR@5": 0.0005,
+      "HR@10": 0.001,
+      "NDCG@5": 0.00025,
+      "NDCG@10": 0.00042810359355401105,
+      "completed_epochs": 11,
+      "total_training_time_seconds": 130.51733521465212,
+      "average_epoch_time_seconds": 11.865212292241102,
+      "status": "completed"
+    },
+    {
+      "trial_id": "trial_002",
+      "learning_rate": 0.0001,
+      "weight_decay": 0.01,
+      "mask_probability": 0.15,
+      "batch_size": 32,
+      "best_epoch": 1,
+      "best_ndcg_10": 0.0003562071871080222,
+      "HR@5": 0.0,
+      "HR@10": 0.001,
+      "NDCG@5": 0.0,
+      "NDCG@10": 0.0003562071871080222,
+      "completed_epochs": 11,
+      "total_training_time_seconds": 120.53869462385774,
+      "average_epoch_time_seconds": 10.958063147623431,
+      "status": "completed"
+    }
+  ],
+  "ranked_trials": [
+    {
+      "trial_id": "trial_001",
+      "learning_rate": 0.0001,
+      "weight_decay": 0.01,
+      "mask_probability": 0.15,
+      "batch_size": 16,
+      "best_epoch": 1,
+      "best_ndcg_10": 0.00042810359355401105,
+      "HR@5": 0.0005,
+      "HR@10": 0.001,
+      "NDCG@5": 0.00025,
+      "NDCG@10": 0.00042810359355401105,
+      "completed_epochs": 11,
+      "total_training_time_seconds": 130.51733521465212,
+      "average_epoch_time_seconds": 11.865212292241102,
+      "status": "completed"
+    },
+    {
+      "trial_id": "trial_002",
+      "learning_rate": 0.0001,
+      "weight_decay": 0.01,
+      "mask_probability": 0.15,
+      "batch_size": 32,
+      "best_epoch": 1,
+      "best_ndcg_10": 0.0003562071871080222,
+      "HR@5": 0.0,
+      "HR@10": 0.001,
+      "NDCG@5": 0.0,
+      "NDCG@10": 0.0003562071871080222,
+      "completed_epochs": 11,
+      "total_training_time_seconds": 120.53869462385774,
+      "average_epoch_time_seconds": 10.958063147623431,
+      "status": "completed"
+    }
+  ],
+  "best_trial": {
+    "trial_id": "trial_001",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "mask_probability": 0.15,
+    "batch_size": 16,
+    "best_epoch": 1,
+    "best_ndcg_10": 0.00042810359355401105,
+    "HR@5": 0.0005,
+    "HR@10": 0.001,
+    "NDCG@5": 0.00025,
+    "NDCG@10": 0.00042810359355401105,
+    "completed_epochs": 11,
+    "total_training_time_seconds": 130.51733521465212,
+    "average_epoch_time_seconds": 11.865212292241102,
+    "status": "completed"
+  }
+}
