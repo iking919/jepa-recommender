@@ -1,30 +1,30 @@
 {
   "model": "JEPA (causal one-pass)",
   "experiment_name": "jepa_causal_baseline",
-  "dataset": "MovieLens-1M",
-  "run_start": "2026-10-13T23:11:06.682649",
-  "run_end": "2026-10-13T23:18:39.438101",
+  "dataset": "unknown",
+  "run_start": "2026-11-28T17:56:37.446442",
+  "run_end": "2026-11-28T18:04:58.274693",
   "device": "cuda",
   "seed": 42,
   "configured_epochs": 150,
   "completed_epochs": 150,
   "best_epoch": 150,
   "best_metrics": {
-    "HR@5": 0.16175496578216553,
-    "HR@10": 0.21241721510887146,
-    "NDCG@5": 0.11756128817796707,
-    "NDCG@10": 0.13385961949825287
+    "HR@5": 0.1620860993862152,
+    "HR@10": 0.2117549628019333,
+    "NDCG@5": 0.11767791211605072,
+    "NDCG@10": 0.1336716264486313
   },
-  "best_epoch_loss": 0.8391693115234375,
-  "best_selection_score": 0.13385961949825287,
+  "best_epoch_loss": 0.8391698736893504,
+  "best_selection_score": 0.1336716264486313,
   "timing": {
-    "total_training_time_seconds": 452.7554324090015,
-    "total_training_time_minutes": 7.545923873483359,
-    "total_train_only_seconds": 156.7267130028922,
-    "time_to_best_epoch_seconds": 431.2888356896583,
-    "average_epoch_time_seconds": 3.0183695493933436,
-    "average_train_time_seconds": 1.0448447533526148,
-    "average_validation_time_seconds": 1.8304141512451073
+    "total_training_time_seconds": 500.8282375866547,
+    "total_training_time_minutes": 8.347137293110912,
+    "total_train_only_seconds": 161.07881404925138,
+    "time_to_best_epoch_seconds": 438.39475875068456,
+    "average_epoch_time_seconds": 2.922631725004564,
+    "average_train_time_seconds": 1.0738587603283425,
+    "average_validation_time_seconds": 1.8487729646762212
   },
   "hardware": {
     "device": "cuda",
@@ -52,15 +52,15 @@
     "save_checkpoint": true
   },
   "model_configuration": {
-    "vocab_size": 3418,
-    "max_seq_len": 200,
     "hidden_dim": 256,
     "num_layers": 4,
     "num_heads": 8,
     "feed_forward_dim": 1024,
     "dropout": 0.2,
     "pad_token_id": 0,
-    "causal": true
+    "causal": true,
+    "max_seq_len": 200,
+    "vocab_size": 3418
   },
   "data": {
     "sequences": 6040,
@@ -70,9 +70,9 @@
     "validation_samples": 6040
   },
   "files": {
-    "checkpoint": "checkpoints/ml-1m/jepa_causal_baseline/jepa_causal_baseline_best.pt",
-    "epoch_history": "results/ml-1m/jepa_causal_baseline/training_history.csv",
-    "run_summary": "results/ml-1m/jepa_causal_baseline/run_summary.json",
-    "config": "results/ml-1m/jepa_causal_baseline/config.yaml"
+    "checkpoint": "checkpoints/ml-1m/seq200/jepa_causal_baseline/jepa_causal_baseline_best.pt",
+    "epoch_history": "results/ml-1m/seq200/jepa_causal_baseline/training_history.csv",
+    "run_summary": "results/ml-1m/seq200/jepa_causal_baseline/run_summary.json",
+    "config": "results/ml-1m/seq200/jepa_causal_baseline/config.yaml"
   }
 }

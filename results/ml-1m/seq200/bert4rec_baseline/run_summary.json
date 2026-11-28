@@ -1,34 +1,77 @@
 {
   "model": "BERT4Rec",
   "experiment_name": "bert4rec_baseline",
-  "dataset": "MovieLens-1M",
-  "run_start": "2026-10-13T21:33:01.597754",
-  "run_end": "2026-10-13T21:38:04.714771",
+  "dataset": "ml-1m",
+  "run_start": "2026-11-28T16:57:33.836076",
+  "run_end": "2026-11-28T17:03:05.508722",
   "device": "cuda",
   "seed": 42,
   "configured_epochs": 150,
   "completed_epochs": 150,
   "best_epoch": 150,
-  "best_validation_metrics": {
-    "epoch": 150,
-    "loss": 5.736505544422478,
-    "learning_rate": 0.0001,
+  "best_metrics": {
     "HR@5": 0.152317880794702,
     "HR@10": 0.23509933774834438,
-    "NDCG@5": 0.10106432208672175,
-    "NDCG@10": 0.12772800493010708,
-    "epoch_time_seconds": 1.9442341509275138
+    "NDCG@5": 0.10106637301491235,
+    "NDCG@10": 0.12773501053497996
   },
+  "best_epoch_loss": 5.736483188022841,
+  "best_selection_score": 0.12773501053497996,
   "timing": {
-    "total_training_time_seconds": 303.11700629186817,
-    "total_training_time_minutes": 5.05195010486447,
-    "average_epoch_time_seconds": 2.020780041945788
+    "total_training_time_seconds": 331.6726342458278,
+    "total_training_time_minutes": 5.527877237430463,
+    "total_train_only_seconds": 101.03465243335813,
+    "time_to_best_epoch_seconds": 301.6468263268471,
+    "average_epoch_time_seconds": 2.0109788421789805,
+    "average_train_time_seconds": 0.6735643495557209,
+    "average_validation_time_seconds": 1.3374144926232596
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "peak_gpu_memory_gb": 1.4504013061523438
   },
   "model_parameters": {
+    "total": 1300570,
     "trainable": 1300570
   },
+  "training_configuration": {
+    "batch_size": 64,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "num_workers": 2,
+    "mixed_precision": true,
+    "amp_dtype": "bf16",
+    "fused_adamw": true,
+    "use_scheduler": false,
+    "scheduler_type": null,
+    "evaluation_batch_size": 256,
+    "save_checkpoint": true,
+    "num_epochs": 150,
+    "patience": 10,
+    "early_stopping_triggered": false,
+    "epochs_without_improvement": 0
+  },
+  "model_configuration": {
+    "hidden_dim": 128,
+    "num_layers": 2,
+    "num_heads": 4,
+    "feed_forward_dim": 512,
+    "dropout": 0.2,
+    "pad_token_id": 0,
+    "mask_token_id": 1,
+    "max_seq_len": 200,
+    "vocab_size": 3418
+  },
+  "data": {
+    "training_samples": 6040,
+    "validation_samples": 6040,
+    "training_batches_per_epoch": 95
+  },
   "files": {
-    "checkpoint": "checkpoints/ml-1m/bert4rec_baseline/bert4rec_baseline_best.pt",
-    "training_history": "results/ml-1m/bert4rec_baseline/training_history.csv"
+    "checkpoint": "checkpoints/ml-1m/seq200/bert4rec_baseline/bert4rec_baseline_best.pt",
+    "epoch_history": "results/ml-1m/seq200/bert4rec_baseline/training_history.csv",
+    "run_summary": "results/ml-1m/seq200/bert4rec_baseline/run_summary.json",
+    "config": "results/ml-1m/seq200/bert4rec_baseline/config.yaml"
   }
 }

@@ -1,0 +1,77 @@
+{
+  "model": "BERT4Rec",
+  "experiment_name": "bert4rec_tuned",
+  "dataset": "ml-1m",
+  "run_start": "2026-11-28T16:42:47.944927",
+  "run_end": "2026-11-28T16:49:04.122452",
+  "device": "cuda",
+  "seed": 42,
+  "configured_epochs": 150,
+  "completed_epochs": 150,
+  "best_epoch": 138,
+  "best_metrics": {
+    "HR@5": 0.20877483443708608,
+    "HR@10": 0.30529801324503314,
+    "NDCG@5": 0.1401469296376327,
+    "NDCG@10": 0.1710789620027247
+  },
+  "best_epoch_loss": 5.221161864451226,
+  "best_selection_score": 0.1710789620027247,
+  "timing": {
+    "total_training_time_seconds": 376.17751442361623,
+    "total_training_time_minutes": 6.269625240393604,
+    "total_train_only_seconds": 94.68397298268974,
+    "time_to_best_epoch_seconds": 330.1834037527442,
+    "average_epoch_time_seconds": 2.3922759050006666,
+    "average_train_time_seconds": 0.6312264865512649,
+    "average_validation_time_seconds": 1.7610494184494019
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "peak_gpu_memory_gb": 2.9172048568725586
+  },
+  "model_parameters": {
+    "total": 1326170,
+    "trainable": 1326170
+  },
+  "training_configuration": {
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "num_workers": 2,
+    "mixed_precision": true,
+    "amp_dtype": "bf16",
+    "fused_adamw": true,
+    "use_scheduler": true,
+    "scheduler_type": "cosine_annealing",
+    "evaluation_batch_size": 256,
+    "save_checkpoint": true,
+    "num_epochs": 150,
+    "patience": 150,
+    "early_stopping_triggered": false,
+    "epochs_without_improvement": 12
+  },
+  "model_configuration": {
+    "hidden_dim": 128,
+    "num_layers": 2,
+    "num_heads": 4,
+    "feed_forward_dim": 512,
+    "dropout": 0.1,
+    "pad_token_id": 0,
+    "mask_token_id": 1,
+    "max_seq_len": 400,
+    "vocab_size": 3418
+  },
+  "data": {
+    "training_samples": 6040,
+    "validation_samples": 6040,
+    "training_batches_per_epoch": 24
+  },
+  "files": {
+    "checkpoint": "checkpoints/ml-1m/seq400/bert4rec_tuned/bert4rec_tuned_best.pt",
+    "epoch_history": "results/ml-1m/seq400/bert4rec_tuned/training_history.csv",
+    "run_summary": "results/ml-1m/seq400/bert4rec_tuned/run_summary.json",
+    "config": "results/ml-1m/seq400/bert4rec_tuned/config.yaml"
+  }
+}

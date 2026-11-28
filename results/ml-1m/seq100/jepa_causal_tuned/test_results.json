@@ -1,0 +1,11 @@
+{
+  "model": "JEPA",
+  "dataset": "ml-1m",
+  "checkpoint": "checkpoints/ml-1m/seq100/jepa_causal_tuned/jepa_causal_tuned_best.pt",
+  "metrics": {
+    "HR@5": 0.14751656353473663,
+    "NDCG@5": 0.10421960055828094,
+    "HR@10": 0.1937086135149002,
+    "NDCG@10": 0.11916958540678024
+  }
+}
