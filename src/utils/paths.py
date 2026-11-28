@@ -126,16 +126,25 @@ def best_checkpoint_name(experiment: str) -> str:
     return f"{validate_name(experiment, 'experiment name')}_best.pt"
 
 
-def best_checkpoint_path(dataset: str, experiment: str) -> Path:
+def best_checkpoint_path(
+    dataset: str,
+    experiment: str,
+    max_seq_len: int | None = None,
+) -> Path:
     """Full path of an experiment's best-validation checkpoint."""
 
-    return checkpoint_dir(dataset, experiment) / best_checkpoint_name(experiment)
+    return checkpoint_dir(dataset, experiment, max_seq_len) / best_checkpoint_name(
+        experiment
+    )
 
+def search_dir(
+    dataset: str,
+    search_name: str,
+    max_seq_len: int | None = None,
+) -> Path:
+    """Folder for aggregate reports, optionally grouped by sequence length."""
 
-def search_dir(dataset: str, search_name: str) -> Path:
-    """Folder for aggregate reports, e.g. ``results/ml-1m/jepa_grid_search``."""
-
-    return RESULTS_ROOT / validate_name(dataset, "dataset") / validate_name(
+    return RESULTS_ROOT / sequence_dir(dataset, max_seq_len) / validate_name(
         search_name, "search name"
     )
 

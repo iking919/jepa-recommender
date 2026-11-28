@@ -23,11 +23,12 @@ from pathlib import Path
 
 import pandas as pd
 
+import argparse
+
 from src.data.preprocessing import (
     MAX_SEQ_LEN,
     MIN_ITEM_INTERACTIONS,
     apply_item_id_map,
-    build_item_id_map,
     preprocess_ratings,
     write_datasets,
 )
@@ -128,8 +129,54 @@ def preprocess_pipeline(
         min_item_interactions=min_item_interactions,
     )
 
-    item_map = build_item_id_map(df_split)
-    movie_mapping = build_movie_mapping_table(item_map, movies)
+    # Reuse the shared MovieLens-1M mapping across all sequence lengths.
+    mapping_path = Path(interim_dir) / DATASET / "movie_id_mapping.csv"
+
+    if not mapping_path.is_file():
+        raise FileNotFoundError(
+            f"Shared MovieLens-1M mapping not found: {mapping_path}. "
+            "Preserve the existing mapping before preprocessing new "
+            "sequence lengths."
+        )
+
+    movie_mapping = pd.read_csv(mapping_path)
+
+    required_columns = {"original_movie_id", "mapped_movie_id"}
+    if not required_columns.issubset(movie_mapping.columns):
+        raise ValueError(
+            f"Mapping file must contain columns: {required_columns}"
+        )
+
+    item_map = {
+        int(row.original_movie_id): int(row.mapped_movie_id)
+        for row in movie_mapping.itertuples()
+    }
+
+    if len(item_map) != len(movie_mapping):
+        raise ValueError("Shared mapping contains duplicate original movie IDs.")
+
+    mapped_ids = sorted(item_map.values())
+    if mapped_ids != list(range(mapped_ids[0], mapped_ids[0] + len(mapped_ids))):
+        raise ValueError("Shared mapping IDs are not contiguous.")
+
+    split_items = (
+        set(item for sequence in df_split["train_sequence"] for item in sequence)
+        | set(df_split["validation_item"])
+        | set(df_split["test_item"])
+    )
+
+    missing_items = split_items - set(item_map)
+    if missing_items:
+        raise ValueError(
+            f"{len(missing_items)} items in this split are missing "
+            "from the shared mapping."
+        )
+
+    logger.info(
+        "Reusing shared item mapping with %s items",
+        f"{len(item_map):,}",
+    )
+
     df_split = apply_item_id_map(df_split, item_map)
 
     write_datasets(
@@ -146,8 +193,20 @@ def preprocess_pipeline(
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Preprocess MovieLens-1M for a specified sequence length."
+    )
+    parser.add_argument(
+        "--max-seq-len",
+        type=int,
+        default=MAX_SEQ_LEN,
+        choices=[100, 200, 400],
+        help="Maximum sequence length (default: %(default)s).",
+    )
+    args = parser.parse_args()
+
     setup_logging()
-    preprocess_pipeline()
+    preprocess_pipeline(max_seq_len=args.max_seq_len)
 
 
 if __name__ == "__main__":

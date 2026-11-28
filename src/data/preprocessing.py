@@ -303,7 +303,6 @@ def generate_jepa_datasets(
     logger.info("JEPA test users: %s", f"{len(jepa_test):,}")
     logger.info("JEPA dataset saved to: %s", output_dir)
 
-
 def write_datasets(
     df_split: pd.DataFrame,
     item_mapping: pd.DataFrame,
@@ -314,19 +313,36 @@ def write_datasets(
     processed_root: Path,
     max_seq_len: int = MAX_SEQ_LEN,
 ) -> None:
-    """Write the interim files and both model-specific dataset folders.
+    """Write interim files and both model-specific dataset folders.
 
-    Files go to ``<interim_root>/<dataset>/`` and
-    ``<processed_root>/<dataset>/{bert4rec,jepa}/``.
+    ML-1M files are grouped by sequence length:
+        <root>/ml-1m/seq<N>/
+
+    Other datasets retain their existing directory structure:
+        <root>/<dataset>/
     """
+
+    dataset_dir = Path(dataset)
+
+    if dataset == "ml-1m":
+        dataset_dir = dataset_dir / f"seq{max_seq_len}"
 
     save_interim_dataset(
         df_split,
         item_mapping,
-        Path(interim_root) / dataset,
+        Path(interim_root) / dataset_dir,
         mapping_filename,
     )
 
-    processed_dir = Path(processed_root) / dataset
-    generate_bert4rec_datasets(df_split, processed_dir / "bert4rec", max_seq_len)
-    generate_jepa_datasets(df_split, processed_dir / "jepa", max_seq_len)
+    processed_dir = Path(processed_root) / dataset_dir
+
+    generate_bert4rec_datasets(
+        df_split,
+        processed_dir / "bert4rec",
+        max_seq_len,
+    )
+    generate_jepa_datasets(
+        df_split,
+        processed_dir / "jepa",
+        max_seq_len,
+    )
