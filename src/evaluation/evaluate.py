@@ -342,9 +342,13 @@ def evaluate_bert4rec(
                     device=device,
                 )
 
-                logits = model(input_ids)
+                # Project only the masked position for each user.
+                # This avoids creating logits for all 500 sequence positions.
+                target_mask = torch.zeros_like(input_ids, dtype=torch.bool)
                 row_indices = torch.arange(len(batch_rows), device=device)
-                scores = logits[row_indices, mask_positions].float()
+                target_mask[row_indices, mask_positions] = True
+
+                scores = model(input_ids, target_mask=target_mask).float()
 
                 # Exclude special tokens from recommendation candidates.
                 scores[:, pad_token_id] = -float("inf")
