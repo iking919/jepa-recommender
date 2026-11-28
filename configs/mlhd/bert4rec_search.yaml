@@ -30,6 +30,7 @@ training:
   learning_rate: 0.0003    # overridden per trial by the search
   weight_decay: 0.05       # overridden per trial by the search
   num_epochs: 100          # screening cap 
+  evaluation_batch_size: 64
   patience: 10            
   mask_probability: 0.3    # overridden per trial by the search
   num_workers: 2
