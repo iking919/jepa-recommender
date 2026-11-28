@@ -55,13 +55,16 @@ def _read_yaml(path: Path) -> dict:
 
     return data
 
-
 def infer_dataset_from_path(config_path: Path) -> str | None:
-    """Dataset named by the config's parent folder, if it is a known dataset."""
+    """Infer dataset from the nearest ancestor matching a known dataset."""
 
-    folder = config_path.resolve().parent.name
-    return folder if folder in available_datasets() else None
+    available = set(available_datasets())
 
+    for folder in config_path.resolve().parents:
+        if folder.name in available:
+            return folder.name
+
+    return None
 
 def deep_merge(base: dict, override: dict, *, _path: str = "") -> dict:
     """Return ``base`` updated with ``override`` (recursively for mappings).
@@ -166,6 +169,11 @@ def load_config(
     raw["output"].setdefault("experiment_name", config_path.stem)
 
     config = deep_merge(raw, dataset_cfg)
+
+    # Sequence length is an experiment dimension, not a fixed dataset fact.
+    if "max_seq_len" in raw.get("model", {}):
+        config.setdefault("model", {})["max_seq_len"] = raw["model"]["max_seq_len"]
+
     config["dataset"] = dataset
 
     # Layer 3 and 4: command line.
@@ -243,3 +251,4 @@ def save_resolved_config(config: dict, results_dir: str | Path) -> Path:
         yaml.safe_dump(config, file, sort_keys=False)
 
     return path
+

@@ -82,18 +82,40 @@ def dataset_config_path(dataset: str) -> Path:
 # Artifact locations
 # ---------------------------------------------------------------------
 
-def results_dir(dataset: str, experiment: str) -> Path:
+def sequence_dir(dataset: str, max_seq_len: int | None = None) -> Path:
+    """Return the dataset directory, optionally grouped by sequence length."""
+
+    base = Path(validate_name(dataset, "dataset"))
+
+    if max_seq_len is None:
+        return base
+
+    if not isinstance(max_seq_len, int) or max_seq_len <= 0:
+        raise ValueError(f"Invalid max_seq_len: {max_seq_len!r}")
+
+    return base / f"seq{max_seq_len}"
+
+
+def results_dir(
+    dataset: str,
+    experiment: str,
+    max_seq_len: int | None = None,
+) -> Path:
     """Folder for one experiment's history, summary and test metrics."""
 
-    return RESULTS_ROOT / validate_name(dataset, "dataset") / validate_name(
+    return RESULTS_ROOT / sequence_dir(dataset, max_seq_len) / validate_name(
         experiment, "experiment name"
     )
 
 
-def checkpoint_dir(dataset: str, experiment: str) -> Path:
+def checkpoint_dir(
+    dataset: str,
+    experiment: str,
+    max_seq_len: int | None = None,
+) -> Path:
     """Folder for one experiment's checkpoints."""
 
-    return CHECKPOINTS_ROOT / validate_name(dataset, "dataset") / validate_name(
+    return CHECKPOINTS_ROOT / sequence_dir(dataset, max_seq_len) / validate_name(
         experiment, "experiment name"
     )
 
@@ -149,9 +171,15 @@ def resolve_output(config: dict, *, force: bool = False) -> dict:
     if not experiment:
         raise ValueError("Config has no output.experiment_name.")
 
+    max_seq_len = config.get("model", {}).get("max_seq_len")
+
     derived = {
-        "checkpoint_dir": str(checkpoint_dir(dataset, experiment).as_posix()),
-        "results_dir": str(results_dir(dataset, experiment).as_posix()),
+        "checkpoint_dir": str(
+            checkpoint_dir(dataset, experiment, max_seq_len).as_posix()
+        ),
+        "results_dir": str(
+            results_dir(dataset, experiment, max_seq_len).as_posix()
+        ),
         "best_checkpoint_name": best_checkpoint_name(experiment),
     }
 

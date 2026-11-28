@@ -1,0 +1,10 @@
+# MetaBrainz MLHD+ dataset.
+# 140,969 recordings mapped to IDs 2..140970.
+# 0 = PAD, 1 = MASK.
+# Vocabulary size = 140,971.
+name: mlhd
+description: MetaBrainz MLHD+ long-history music listening dataset.
+
+model:
+  vocab_size: 140971
+  max_seq_len: 500
