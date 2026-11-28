@@ -8,4 +8,3 @@ description: MovieLens-1M, leave-last-two-out split
 
 model:
   vocab_size: 3418
-  max_seq_len: 200
