@@ -333,11 +333,11 @@ grid_search_report.json   # machine-readable report, used for resuming
 
 ```bash
 python -m scripts.run_bert4rec_hyperparameter_search \
-  --config configs/ml-1m/bert4rec_tuned.yaml \
+  --config configs/amazon_beauty/bert4rec_baseline.yaml \
   --dataset amazon_beauty
 
 python -m scripts.run_jepa_hyperparameter_search \
-  --config configs/ml-1m/jepa_causal_tuned.yaml \
+  --config configs/amazon_beauty/jepa_causal_baseline.yaml \
   --dataset amazon_beauty \
   --allow-existing
 ```

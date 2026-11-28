@@ -1,7 +1,7 @@
 # BERT4Rec tuned configuration.
 #
 # This configuration defines the reproducible tuned experiment for
-# MovieLens-1M. Checkpoints and experiment results are stored separately.
+# Amazon Beauty. Checkpoints and experiment results are stored separately.
 
 seed: 123 # Best seed found in seed search
 
