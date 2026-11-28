@@ -190,9 +190,12 @@ def load_config(
 
     config = _expand_tokens(
         config,
-        {"dataset": dataset, "experiment": config["output"]["experiment_name"]},
+        {
+            "dataset": dataset,
+            "experiment": config["output"]["experiment_name"],
+            "max_seq_len": str(config["model"]["max_seq_len"]),
+        },
     )
-
     # Explicit paths written in the YAML must belong to this dataset.
     _check_belongs_to_dataset(config, ("data",))
     _check_belongs_to_dataset(config, ("output",))
