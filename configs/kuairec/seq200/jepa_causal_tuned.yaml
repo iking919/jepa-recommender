@@ -1,0 +1,44 @@
+# JEPA with causal one-pass training, using a constant learning rate schedule.
+#
+# Same model size as jepa_tuned.yaml; the encoder is causal and each epoch
+# encodes every user sequence once (a few windows per user) instead of one
+# prefix per target. The optimization settings below are starting values,
+# not tuned: an epoch now has ~100x fewer forward passes but also far fewer
+# optimizer steps, so expect to need more epochs than the prefix model.
+
+seed: 42
+device: "cuda"
+
+data:
+  train_path: "data/processed/{dataset}/seq{max_seq_len}/jepa/train_context_target.parquet"
+  validation_path: "data/processed/{dataset}/seq{max_seq_len}/jepa/validation.parquet"
+  test_path: "data/processed/{dataset}/seq{max_seq_len}/jepa/test.parquet"
+
+model:
+  hidden_dim: 256
+  num_layers: 4
+  num_heads: 8
+  feed_forward_dim: 1024
+  dropout: 0.2
+  pad_token_id: 0
+  causal: true
+  max_seq_len: 200
+
+training:
+  batch_size: 512
+  learning_rate: 0.0005
+  weight_decay: 0.01
+  num_epochs: 200
+  patience: 20
+  window_stride: 50
+  lr_schedule: "constant"
+  warmup_epochs: 0
+  min_lr_ratio: 0.0
+  selection_window: 1
+  ema_decay: 0.99
+  mixed_precision: true
+  amp_dtype: "bfloat16"
+  compile: false
+
+output:
+  experiment_name: "jepa_causal_tuned"
