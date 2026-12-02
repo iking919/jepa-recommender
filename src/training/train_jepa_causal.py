@@ -162,7 +162,7 @@ def _build_data(
 
     train_loader = GPUWindowLoader(
         windows,
-        batch_size=training_config.get("evaluation_batch_size", 64),
+        batch_size=training_config["batch_size"],
         device=device,
         shuffle=True,
         drop_last=False,
@@ -187,7 +187,7 @@ def _build_data(
     )
     validation_loader = GPUBatchLoader(
         validation_dataset,
-        batch_size=training_config["batch_size"],
+        batch_size=training_config.get("evaluation_batch_size", 64),
         device=device,
         shuffle=False,
         drop_last=False,
