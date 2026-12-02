@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 
 import pandas as pd
+import torch
 from torch.utils.data import DataLoader
 
 from src.data.datasets import JEPADataset
@@ -27,6 +28,7 @@ from src.utils.logging_utils import setup_logging
 
 
 def main() -> None:
+    torch.backends.mha.set_fastpath_enabled(False)
     parser = argparse.ArgumentParser(
         description="Evaluate a trained JEPA model on the test set."
     )
@@ -61,10 +63,10 @@ def main() -> None:
 
     test_loader = DataLoader(
         test_dataset,
-        batch_size=training_config["batch_size"],
+        batch_size=training_config.get("evaluation_batch_size", 8),
         shuffle=False,
-        num_workers=training_config.get("num_workers", 0),
-        pin_memory=device.type == "cuda",
+        num_workers=0,
+        pin_memory=False,
         drop_last=False,
     )
 
@@ -80,6 +82,9 @@ def main() -> None:
     )
     checkpoint = load_checkpoint(checkpoint_path, map_location=device)
     model.load_state_dict(checkpoint["model_state_dict"])
+
+    if device.type == "cuda":
+        torch.cuda.empty_cache()
 
     metrics = evaluate_jepa(
         model=model,
