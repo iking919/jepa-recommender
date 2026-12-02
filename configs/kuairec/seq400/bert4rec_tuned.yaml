@@ -18,7 +18,7 @@ model:
   dropout: 0.2
   pad_token_id: 0
   mask_token_id: 1
-  max_seq_len: 200
+  max_seq_len: 400
 
 training:
   batch_size: 128
