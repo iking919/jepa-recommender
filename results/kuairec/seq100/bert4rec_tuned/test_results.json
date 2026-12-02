@@ -1,0 +1,11 @@
+{
+  "model": "BERT4Rec",
+  "dataset": "kuairec",
+  "checkpoint": "checkpoints/kuairec/seq100/bert4rec_tuned/bert4rec_tuned_best.pt",
+  "metrics": {
+    "HR@5": 0.11162207357859531,
+    "HR@10": 0.15328874024526198,
+    "NDCG@5": 0.08264189299151561,
+    "NDCG@10": 0.0960302571418249
+  }
+}
