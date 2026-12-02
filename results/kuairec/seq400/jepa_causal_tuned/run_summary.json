@@ -1,0 +1,78 @@
+{
+  "model": "JEPA (causal one-pass)",
+  "experiment_name": "jepa_causal_tuned",
+  "dataset": "unknown",
+  "run_start": "2026-12-01T20:17:46.269581",
+  "run_end": "2026-12-01T20:23:58.569848",
+  "device": "cuda",
+  "seed": 2026,
+  "configured_epochs": 200,
+  "completed_epochs": 50,
+  "best_epoch": 30,
+  "best_metrics": {
+    "HR@5": 0.06243032217025757,
+    "HR@10": 0.0720457062125206,
+    "NDCG@5": 0.050119563937187195,
+    "NDCG@10": 0.05328172817826271
+  },
+  "best_epoch_loss": 0.8740735371907552,
+  "best_selection_score": 0.05328172817826271,
+  "timing": {
+    "total_training_time_seconds": 372.30023924447596,
+    "total_training_time_minutes": 6.205003987407933,
+    "total_train_only_seconds": 84.39320872817189,
+    "time_to_best_epoch_seconds": 215.87973242718726,
+    "average_epoch_time_seconds": 7.201299939583987,
+    "average_train_time_seconds": 1.6878641745634377,
+    "average_validation_time_seconds": 5.513435765020549
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "peak_gpu_memory_gb": 10.958269119262695
+  },
+  "model_parameters": {
+    "total": 8866048,
+    "trainable": 6326528
+  },
+  "training_configuration": {
+    "batch_size": 512,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.01,
+    "mixed_precision": true,
+    "amp_dtype": "bfloat16",
+    "compile": false,
+    "ema_decay": 0.99,
+    "patience": 20,
+    "window_stride": 50,
+    "lr_schedule": "constant",
+    "warmup_epochs": 0,
+    "min_lr_ratio": 0.0,
+    "selection_window": 1,
+    "save_checkpoint": true
+  },
+  "model_configuration": {
+    "hidden_dim": 256,
+    "num_layers": 4,
+    "num_heads": 8,
+    "feed_forward_dim": 1024,
+    "dropout": 0.2,
+    "pad_token_id": 0,
+    "causal": true,
+    "max_seq_len": 400,
+    "vocab_size": 9920
+  },
+  "data": {
+    "sequences": 7176,
+    "training_windows": 7176,
+    "supervised_targets_per_epoch": 2795389,
+    "training_batches_per_epoch": 15,
+    "validation_samples": 7176
+  },
+  "files": {
+    "checkpoint": "checkpoints/kuairec/seq400/jepa_causal_tuned/jepa_causal_tuned_best.pt",
+    "epoch_history": "results/kuairec/seq400/jepa_causal_tuned/training_history.csv",
+    "run_summary": "results/kuairec/seq400/jepa_causal_tuned/run_summary.json",
+    "config": "results/kuairec/seq400/jepa_causal_tuned/config.yaml"
+  }
+}
