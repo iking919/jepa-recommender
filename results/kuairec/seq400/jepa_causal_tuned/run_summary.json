@@ -2,8 +2,8 @@
   "model": "JEPA (causal one-pass)",
   "experiment_name": "jepa_causal_tuned",
   "dataset": "unknown",
-  "run_start": "2026-12-01T20:17:46.269581",
-  "run_end": "2026-12-01T20:23:58.569848",
+  "run_start": "2026-12-02T10:49:54.440015",
+  "run_end": "2026-12-02T10:56:11.399085",
   "device": "cuda",
   "seed": 2026,
   "configured_epochs": 200,
@@ -12,19 +12,19 @@
   "best_metrics": {
     "HR@5": 0.06243032217025757,
     "HR@10": 0.0720457062125206,
-    "NDCG@5": 0.050119563937187195,
-    "NDCG@10": 0.05328172817826271
+    "NDCG@5": 0.05002281069755554,
+    "NDCG@10": 0.05318579822778702
   },
-  "best_epoch_loss": 0.8740735371907552,
-  "best_selection_score": 0.05328172817826271,
+  "best_epoch_loss": 0.8740716934204101,
+  "best_selection_score": 0.05318579822778702,
   "timing": {
-    "total_training_time_seconds": 372.30023924447596,
-    "total_training_time_minutes": 6.205003987407933,
-    "total_train_only_seconds": 84.39320872817189,
-    "time_to_best_epoch_seconds": 215.87973242718726,
-    "average_epoch_time_seconds": 7.201299939583987,
-    "average_train_time_seconds": 1.6878641745634377,
-    "average_validation_time_seconds": 5.513435765020549
+    "total_training_time_seconds": 376.95905413199216,
+    "total_training_time_minutes": 6.28265090219987,
+    "total_train_only_seconds": 83.9837288018316,
+    "time_to_best_epoch_seconds": 217.89418073743582,
+    "average_epoch_time_seconds": 7.261281127557158,
+    "average_train_time_seconds": 1.679674576036632,
+    "average_validation_time_seconds": 5.581606551520526
   },
   "hardware": {
     "device": "cuda",

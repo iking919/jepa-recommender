@@ -1,0 +1,11 @@
+{
+  "model": "JEPA",
+  "dataset": "kuairec",
+  "checkpoint": "checkpoints/kuairec/seq400/jepa_causal_tuned123/jepa_causal_tuned123_best.pt",
+  "metrics": {
+    "HR@5": 0.08570234477519989,
+    "NDCG@5": 0.06587069481611252,
+    "HR@10": 0.10576923191547394,
+    "NDCG@10": 0.0724298506975174
+  }
+}
