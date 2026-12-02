@@ -42,7 +42,7 @@ SEARCH_SPACE = {
     "learning_rate": [1e-4, 2e-4],   # new values only; 3e-4 and up are already done
     "weight_decay": [0.01, 0.05],
     "mask_probability": [0.15, 0.30],
-    "batch_size": [128, 256],
+    "batch_size": [64, 128, 256],
 }
 
 

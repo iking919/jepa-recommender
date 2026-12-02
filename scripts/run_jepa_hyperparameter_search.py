@@ -48,12 +48,12 @@ SEARCH_SPACE: dict[str, list[Any]] = {
     "warmup_epochs": [0],
     "ema_decay": [0.99, 0.996],
     "dropout": [0.1, 0.2],
-    "window_stride": [25, 50, 100],
-    "hidden_dim": [128, 256],
+    "window_stride": [50, 100],
+    "hidden_dim": [256],
     "num_layers": [4],
     "num_heads": [8],
     "feed_forward_dim": [1024],
-    "batch_size": [512],
+    "batch_size": [64,128],
 }
 
 CONFIG_PATHS: dict[str, tuple[str, ...] | None] = {

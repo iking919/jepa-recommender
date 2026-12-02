@@ -1,0 +1,77 @@
+{
+  "model": "BERT4Rec",
+  "experiment_name": "bert4rec_tuned",
+  "dataset": "kuairec",
+  "run_start": "2026-12-01T19:01:20.480482",
+  "run_end": "2026-12-01T19:06:56.820121",
+  "device": "cuda",
+  "seed": 789,
+  "configured_epochs": 150,
+  "completed_epochs": 92,
+  "best_epoch": 82,
+  "best_metrics": {
+    "HR@5": 0.11803232998885173,
+    "HR@10": 0.16109253065774806,
+    "NDCG@5": 0.08559762646423605,
+    "NDCG@10": 0.09938350464481241
+  },
+  "best_epoch_loss": 6.2839521824848426,
+  "best_selection_score": 0.09938350464481241,
+  "timing": {
+    "total_training_time_seconds": 336.3396191485226,
+    "total_training_time_minutes": 5.605660319142044,
+    "total_train_only_seconds": 62.05059383623302,
+    "time_to_best_epoch_seconds": 277.0199491875246,
+    "average_epoch_time_seconds": 3.3615572700256724,
+    "average_train_time_seconds": 0.6744629764807937,
+    "average_validation_time_seconds": 2.6870942935448787
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "peak_gpu_memory_gb": 2.030989170074463
+  },
+  "model_parameters": {
+    "total": 2958784,
+    "trainable": 2958784
+  },
+  "training_configuration": {
+    "batch_size": 128,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "num_workers": 2,
+    "mixed_precision": true,
+    "amp_dtype": "bf16",
+    "fused_adamw": true,
+    "use_scheduler": false,
+    "scheduler_type": null,
+    "evaluation_batch_size": 256,
+    "save_checkpoint": true,
+    "num_epochs": 150,
+    "patience": 10,
+    "early_stopping_triggered": true,
+    "epochs_without_improvement": 10
+  },
+  "model_configuration": {
+    "hidden_dim": 128,
+    "num_layers": 2,
+    "num_heads": 4,
+    "feed_forward_dim": 512,
+    "dropout": 0.2,
+    "pad_token_id": 0,
+    "mask_token_id": 1,
+    "max_seq_len": 100,
+    "vocab_size": 9920
+  },
+  "data": {
+    "training_samples": 7176,
+    "validation_samples": 7176,
+    "training_batches_per_epoch": 57
+  },
+  "files": {
+    "checkpoint": "checkpoints/kuairec/seq100/bert4rec_tuned/bert4rec_tuned_best.pt",
+    "epoch_history": "results/kuairec/seq100/bert4rec_tuned/training_history.csv",
+    "run_summary": "results/kuairec/seq100/bert4rec_tuned/run_summary.json",
+    "config": "results/kuairec/seq100/bert4rec_tuned/config.yaml"
+  }
+}

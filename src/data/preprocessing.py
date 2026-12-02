@@ -324,7 +324,7 @@ def write_datasets(
 
     dataset_dir = Path(dataset)
 
-    if dataset == "ml-1m":
+    if dataset in {"ml-1m", "kuairec"}:
         dataset_dir = dataset_dir / f"seq{max_seq_len}"
 
     save_interim_dataset(

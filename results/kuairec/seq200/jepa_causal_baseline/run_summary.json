@@ -1,0 +1,78 @@
+{
+  "model": "JEPA (causal one-pass)",
+  "experiment_name": "jepa_causal_baseline",
+  "dataset": "unknown",
+  "run_start": "2026-11-30T21:13:47.822543",
+  "run_end": "2026-11-30T21:26:18.692676",
+  "device": "cuda",
+  "seed": 42,
+  "configured_epochs": 150,
+  "completed_epochs": 101,
+  "best_epoch": 81,
+  "best_metrics": {
+    "HR@5": 0.08653846383094788,
+    "HR@10": 0.10256410390138626,
+    "NDCG@5": 0.0665639117360115,
+    "NDCG@10": 0.07180661708116531
+  },
+  "best_epoch_loss": 0.8550292158548811,
+  "best_selection_score": 0.07180661708116531,
+  "timing": {
+    "total_training_time_seconds": 750.8701163409278,
+    "total_training_time_minutes": 12.514501939015464,
+    "total_train_only_seconds": 157.96701560914516,
+    "time_to_best_epoch_seconds": 433.02951661590487,
+    "average_epoch_time_seconds": 5.349604990711381,
+    "average_train_time_seconds": 1.5640298575162888,
+    "average_validation_time_seconds": 3.7855751331950915
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "peak_gpu_memory_gb": 0.8062944412231445
+  },
+  "model_parameters": {
+    "total": 8814848,
+    "trainable": 6275328
+  },
+  "training_configuration": {
+    "batch_size": 64,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "mixed_precision": true,
+    "amp_dtype": "bfloat16",
+    "compile": false,
+    "ema_decay": 0.996,
+    "patience": 20,
+    "window_stride": 100,
+    "lr_schedule": "constant",
+    "warmup_epochs": 0,
+    "min_lr_ratio": 0.0,
+    "selection_window": 1,
+    "save_checkpoint": true
+  },
+  "model_configuration": {
+    "hidden_dim": 256,
+    "num_layers": 4,
+    "num_heads": 8,
+    "feed_forward_dim": 1024,
+    "dropout": 0.2,
+    "pad_token_id": 0,
+    "causal": true,
+    "max_seq_len": 200,
+    "vocab_size": 9920
+  },
+  "data": {
+    "sequences": 7176,
+    "training_windows": 7176,
+    "supervised_targets_per_epoch": 1413436,
+    "training_batches_per_epoch": 113,
+    "validation_samples": 7176
+  },
+  "files": {
+    "checkpoint": "checkpoints/kuairec/seq200/jepa_causal_baseline/jepa_causal_baseline_best.pt",
+    "epoch_history": "results/kuairec/seq200/jepa_causal_baseline/training_history.csv",
+    "run_summary": "results/kuairec/seq200/jepa_causal_baseline/run_summary.json",
+    "config": "results/kuairec/seq200/jepa_causal_baseline/config.yaml"
+  }
+}

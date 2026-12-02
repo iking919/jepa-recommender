@@ -1,0 +1,12 @@
+
+# KuaiRec big matrix.
+# Facts about the preprocessed dataset; these win over experiment configs.
+#
+# PAD = 0, MASK = 1, items start at 2.
+# 9,918 mapped videos -> IDs 2..9,919 -> vocab_size 9,920.
+
+name: kuairec
+description: KuaiRec big matrix, chronological leave-last-two-out split
+
+model:
+  vocab_size: 9920
