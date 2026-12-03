@@ -28,8 +28,8 @@ training:
   min_lr: 1.0e-05
 output:
   experiment_name: bert4rec_tuned
-  checkpoint_dir: checkpoints/amazon_beauty/bert4rec_tuned
-  results_dir: results/amazon_beauty/bert4rec_tuned
+  checkpoint_dir: checkpoints/amazon_beauty/seq200/bert4rec_tuned
+  results_dir: results/amazon_beauty/seq200/bert4rec_tuned
   best_checkpoint_name: bert4rec_tuned_best.pt
   save_checkpoint: true
 dataset: amazon_beauty
