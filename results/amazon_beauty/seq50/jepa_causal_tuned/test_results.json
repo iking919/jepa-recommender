@@ -1,0 +1,11 @@
+{
+  "model": "JEPA",
+  "dataset": "amazon_beauty",
+  "checkpoint": "checkpoints/amazon_beauty/seq50/jepa_causal_tuned/jepa_causal_tuned_best.pt",
+  "metrics": {
+    "HR@5": 0.02902115136384964,
+    "NDCG@5": 0.02276766672730446,
+    "HR@10": 0.03335867449641228,
+    "NDCG@10": 0.024181338027119637
+  }
+}

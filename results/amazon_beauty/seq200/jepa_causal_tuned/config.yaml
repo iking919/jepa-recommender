@@ -31,8 +31,8 @@ training:
   compile: false
 output:
   experiment_name: jepa_causal_tuned
-  checkpoint_dir: checkpoints/amazon_beauty/jepa_causal_tuned
-  results_dir: results/amazon_beauty/jepa_causal_tuned
+  checkpoint_dir: checkpoints/amazon_beauty/seq200/jepa_causal_tuned
+  results_dir: results/amazon_beauty/seq200/jepa_causal_tuned
   best_checkpoint_name: jepa_causal_tuned_best.pt
   save_checkpoint: true
 dataset: amazon_beauty

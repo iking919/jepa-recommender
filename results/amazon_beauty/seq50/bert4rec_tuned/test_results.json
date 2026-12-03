@@ -1,0 +1,11 @@
+{
+  "model": "BERT4Rec",
+  "dataset": "amazon_beauty",
+  "checkpoint": "checkpoints/amazon_beauty/seq50/bert4rec_tuned/bert4rec_tuned_best.pt",
+  "metrics": {
+    "HR@5": 0.048383490587130526,
+    "HR@10": 0.07154675133032241,
+    "NDCG@5": 0.033058415483882636,
+    "NDCG@10": 0.040556810244118766
+  }
+}

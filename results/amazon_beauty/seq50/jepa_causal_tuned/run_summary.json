@@ -1,0 +1,78 @@
+{
+  "model": "JEPA (causal one-pass)",
+  "experiment_name": "jepa_causal_tuned",
+  "dataset": "unknown",
+  "run_start": "2026-12-02T20:51:52.346324",
+  "run_end": "2026-12-02T21:14:46.849862",
+  "device": "cuda",
+  "seed": 2026,
+  "configured_epochs": 300,
+  "completed_epochs": 129,
+  "best_epoch": 89,
+  "best_metrics": {
+    "HR@5": 0.04051334783434868,
+    "HR@10": 0.047399722039699554,
+    "NDCG@5": 0.03199659660458565,
+    "NDCG@10": 0.0342114120721817
+  },
+  "best_epoch_loss": 0.7858293706720526,
+  "best_selection_score": 0.0342114120721817,
+  "timing": {
+    "total_training_time_seconds": 1374.5035221101716,
+    "total_training_time_minutes": 22.908392035169527,
+    "total_train_only_seconds": 102.1163243604824,
+    "time_to_best_epoch_seconds": 850.6446374775842,
+    "average_epoch_time_seconds": 9.520007289686175,
+    "average_train_time_seconds": 0.7915994136471504,
+    "average_validation_time_seconds": 8.728407876039025
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "peak_gpu_memory_gb": 1.4880924224853516
+  },
+  "model_parameters": {
+    "total": 9894144,
+    "trainable": 6795776
+  },
+  "training_configuration": {
+    "batch_size": 512,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.01,
+    "mixed_precision": true,
+    "amp_dtype": "bfloat16",
+    "compile": false,
+    "ema_decay": 0.99,
+    "patience": 40,
+    "window_stride": 25,
+    "lr_schedule": "constant",
+    "warmup_epochs": 0,
+    "min_lr_ratio": 0.0,
+    "selection_window": 1,
+    "save_checkpoint": true
+  },
+  "model_configuration": {
+    "max_seq_len": 50,
+    "hidden_dim": 256,
+    "num_layers": 4,
+    "num_heads": 8,
+    "feed_forward_dim": 1024,
+    "dropout": 0.2,
+    "pad_token_id": 0,
+    "causal": true,
+    "vocab_size": 12103
+  },
+  "data": {
+    "sequences": 22363,
+    "training_windows": 22363,
+    "supervised_targets_per_epoch": 127895,
+    "training_batches_per_epoch": 44,
+    "validation_samples": 22363
+  },
+  "files": {
+    "checkpoint": "checkpoints/amazon_beauty/seq50/jepa_causal_tuned/jepa_causal_tuned_best.pt",
+    "epoch_history": "results/amazon_beauty/seq50/jepa_causal_tuned/training_history.csv",
+    "run_summary": "results/amazon_beauty/seq50/jepa_causal_tuned/run_summary.json",
+    "config": "results/amazon_beauty/seq50/jepa_causal_tuned/config.yaml"
+  }
+}
