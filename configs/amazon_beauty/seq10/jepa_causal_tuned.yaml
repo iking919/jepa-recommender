@@ -31,7 +31,7 @@ training:
   weight_decay: 0.01
   num_epochs: 300
   patience: 40
-  window_stride: 25
+  window_stride: 10
   lr_schedule: "constant"
   warmup_epochs: 0
   min_lr_ratio: 0.0
