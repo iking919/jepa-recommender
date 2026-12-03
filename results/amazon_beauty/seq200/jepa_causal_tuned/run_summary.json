@@ -1,0 +1,78 @@
+{
+  "model": "JEPA (causal one-pass)",
+  "experiment_name": "jepa_causal_tuned",
+  "dataset": "unknown",
+  "run_start": "2026-12-02T21:15:53.616967",
+  "run_end": "2026-12-02T21:53:47.227816",
+  "device": "cuda",
+  "seed": 2026,
+  "configured_epochs": 300,
+  "completed_epochs": 136,
+  "best_epoch": 96,
+  "best_metrics": {
+    "HR@5": 0.03957429528236389,
+    "HR@10": 0.04713142290711403,
+    "NDCG@5": 0.031494710594415665,
+    "NDCG@10": 0.03394541144371033
+  },
+  "best_epoch_loss": 0.7803815494884144,
+  "best_selection_score": 0.03394541144371033,
+  "timing": {
+    "total_training_time_seconds": 2273.610833079554,
+    "total_training_time_minutes": 37.893513884659235,
+    "total_train_only_seconds": 341.66041763313115,
+    "time_to_best_epoch_seconds": 1339.402463641949,
+    "average_epoch_time_seconds": 13.859095065265565,
+    "average_train_time_seconds": 2.5122089531847878,
+    "average_validation_time_seconds": 11.346886112080778
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "peak_gpu_memory_gb": 5.558175086975098
+  },
+  "model_parameters": {
+    "total": 9932544,
+    "trainable": 6834176
+  },
+  "training_configuration": {
+    "batch_size": 512,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.01,
+    "mixed_precision": true,
+    "amp_dtype": "bfloat16",
+    "compile": false,
+    "ema_decay": 0.99,
+    "patience": 40,
+    "window_stride": 25,
+    "lr_schedule": "constant",
+    "warmup_epochs": 0,
+    "min_lr_ratio": 0.0,
+    "selection_window": 1,
+    "save_checkpoint": true
+  },
+  "model_configuration": {
+    "hidden_dim": 256,
+    "num_layers": 4,
+    "num_heads": 8,
+    "feed_forward_dim": 1024,
+    "dropout": 0.2,
+    "pad_token_id": 0,
+    "causal": true,
+    "vocab_size": 12103,
+    "max_seq_len": 200
+  },
+  "data": {
+    "sequences": 22363,
+    "training_windows": 22363,
+    "supervised_targets_per_epoch": 131409,
+    "training_batches_per_epoch": 44,
+    "validation_samples": 22363
+  },
+  "files": {
+    "checkpoint": "checkpoints/amazon_beauty/seq200/jepa_causal_tuned/jepa_causal_tuned_best.pt",
+    "epoch_history": "results/amazon_beauty/seq200/jepa_causal_tuned/training_history.csv",
+    "run_summary": "results/amazon_beauty/seq200/jepa_causal_tuned/run_summary.json",
+    "config": "results/amazon_beauty/seq200/jepa_causal_tuned/config.yaml"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "model": "BERT4Rec",
+  "experiment_name": "bert4rec_tuned",
+  "dataset": "amazon_beauty",
+  "run_start": "2026-12-02T19:32:03.782008",
+  "run_end": "2026-12-02T19:55:53.289580",
+  "device": "cuda",
+  "seed": 123,
+  "configured_epochs": 300,
+  "completed_epochs": 128,
+  "best_epoch": 88,
+  "best_metrics": {
+    "HR@5": 0.06582301122389661,
+    "HR@10": 0.09439699503644412,
+    "NDCG@5": 0.04528414727539383,
+    "NDCG@10": 0.05449130157152286
+  },
+  "best_epoch_loss": 5.463169743313973,
+  "best_selection_score": 0.05449130157152286,
+  "timing": {
+    "total_training_time_seconds": 1429.5075334180146,
+    "total_training_time_minutes": 23.82512555696691,
+    "total_train_only_seconds": 203.19218439422548,
+    "time_to_best_epoch_seconds": 973.5868027834222,
+    "average_epoch_time_seconds": 10.945685893035261,
+    "average_train_time_seconds": 1.5874389405798865,
+    "average_validation_time_seconds": 9.358246952455374
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "peak_gpu_memory_gb": 4.823220252990723
+  },
+  "model_parameters": {
+    "total": 3532615,
+    "trainable": 3532615
+  },
+  "training_configuration": {
+    "batch_size": 256,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.05,
+    "num_workers": 2,
+    "mixed_precision": true,
+    "amp_dtype": "bf16",
+    "fused_adamw": true,
+    "use_scheduler": false,
+    "scheduler_type": null,
+    "evaluation_batch_size": 256,
+    "save_checkpoint": true,
+    "num_epochs": 300,
+    "patience": 40,
+    "early_stopping_triggered": true,
+    "epochs_without_improvement": 40
+  },
+  "model_configuration": {
+    "hidden_dim": 128,
+    "num_layers": 2,
+    "num_heads": 4,
+    "feed_forward_dim": 512,
+    "dropout": 0.2,
+    "pad_token_id": 0,
+    "mask_token_id": 1,
+    "vocab_size": 12103,
+    "max_seq_len": 200
+  },
+  "data": {
+    "training_samples": 22363,
+    "validation_samples": 22363,
+    "training_batches_per_epoch": 88
+  },
+  "files": {
+    "checkpoint": "checkpoints/amazon_beauty/seq200/bert4rec_tuned/bert4rec_tuned_best.pt",
+    "epoch_history": "results/amazon_beauty/seq200/bert4rec_tuned/training_history.csv",
+    "run_summary": "results/amazon_beauty/seq200/bert4rec_tuned/run_summary.json",
+    "config": "results/amazon_beauty/seq200/bert4rec_tuned/config.yaml"
+  }
+}
